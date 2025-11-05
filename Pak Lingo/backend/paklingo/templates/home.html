@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Paklingo - Select a Language</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background: linear-gradient(135deg, #ffffff, #e6f5e6);
+      color: #1a3c1a;
+      min-height: 100vh;
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 15px;
+      touch-action: manipulation;
+    }
+
+    h1 {
+      font-size: 1.8rem;
+      text-align: center;
+      margin: 15px 0;
+      color: #008000;
+      text-shadow: 0 0 8px rgba(0, 128, 0, 0.3);
+      animation: fadeIn 1s ease-in-out;
+    }
+
+    .profile-button {
+      position: fixed;
+      top: 15px;
+      right: 15px;
+      z-index: 1000;
+      width: 40px;
+      height: 40px;
+      background: linear-gradient(45deg, #f0fff0, #e6f5e6);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
+      border: 1px solid rgba(0, 128, 0, 0.2);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      text-decoration: none;
+    }
+
+    .profile-button img {
+      width: 24px;
+      height: 24px;
+      filter: invert(20%) sepia(50%) saturate(500%) hue-rotate(90deg); /* Green tint to match theme */
+    }
+
+    .profile-button:active {
+      transform: scale(0.95);
+      box-shadow: 0 5px 12px rgba(0, 128, 0, 0.4);
+    }
+
+    .profile-button::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(0, 128, 0, 0.3), transparent);
+      transition: 0.4s;
+    }
+
+    .profile-button:active::before {
+      left: 100%;
+    }
+
+    .about-section {
+      background: rgba(0, 128, 0, 0.05);
+      border-radius: 12px;
+      padding: 15px;
+      margin: 15px 0;
+      width: 100%;
+      max-width: 380px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      animation: slideUp 1s ease-in-out;
+    }
+
+    .about-section h2 {
+      font-size: 1.3rem;
+      color: #008000;
+      margin-bottom: 10px;
+    }
+
+    .about-section p {
+      font-size: 0.9rem;
+      line-height: 1.5;
+      color: #4a4a4a;
+      margin-bottom: 8px;
+    }
+
+    ul {
+      list-style: none;
+      width: 100%;
+      max-width: 380px;
+      padding: 0;
+    }
+
+    li {
+      margin: 8px 0;
+      transform: translateY(15px);
+      opacity: 0;
+      animation: slideIn 0.5s ease-in-out forwards;
+    }
+
+    a.language-link {
+      display: block;
+      padding: 12px 15px;
+      background: linear-gradient(45deg, #f0fff0, #e6f5e6);
+      border-radius: 8px;
+      text-decoration: none;
+      color: #1a3c1a;
+      font-size: 1.1rem;
+      font-weight: 500;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
+      border: 1px solid rgba(0, 128, 0, 0.2);
+    }
+
+    a.language-link::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(0, 128, 0, 0.3), transparent);
+      transition: 0.4s;
+    }
+
+    a.language-link:active::before {
+      left: 100%;
+    }
+
+    a.language-link:active {
+      transform: scale(0.95);
+      box-shadow: 0 5px 12px rgba(0, 128, 0, 0.4);
+      color: #008000;
+    }
+
+    .shine {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .shine::after {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(0, 128, 0, 0.2) 10%, transparent 20%);
+      transform: rotate(45deg);
+      animation: shine 2.5s infinite;
+    }
+
+    @keyframes shine {
+      0% { transform: translateX(-100%) rotate(45deg); }
+      50% { transform: translateX(100%) rotate(45deg); }
+      100% { transform: translateX(-100%) rotate(45deg); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes slideIn {
+      from { transform: translateY(15px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(30px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    @media (max-width: 400px) {
+      h1 { font-size: 1.6rem; }
+      .about-section h2 { font-size: 1.2rem; }
+      .about-section p { font-size: 0.85rem; }
+      a.language-link { font-size: 1rem; padding: 10px 12px; }
+      .profile-button { width: 36px; height: 36px; }
+      .profile-button img { width: 20px; height: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <a href="{% url 'profile' %}" class="profile-button shine">
+    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23008000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4z'/%3E%3Cpath d='M12 14c-4.42 0-8 1.79-8 4v2h16v-2c0-2.21-3.58-4-8-4z'/%3E%3C/svg%3E" alt="Profile">
+  </a>
+  <h1>Select a Language</h1>
+
+  <div class="about-section">
+    <h2>About Paklingo</h2>
+    <p>Paklingo is your ultimate companion for mastering the vibrant languages of Pakistan, designed to make learning engaging and culturally rich.</p>
+    <p>Discover Urdu, Punjabi, Sindhi, Pashto, and Balochi through interactive lessons infused with cultural stories, proverbs, and traditions.</p>
+  </div>
+
+  <ul id="language-list"></ul>
+
+  <script>
+    const languages = JSON.parse(`{{ languages_json|safe }}`);
+
+    const ul = document.getElementById('language-list');
+    ul.innerHTML = '';
+    languages.forEach((lang, index) => {
+      const li = document.createElement('li');
+      const a = document.createElement('a');
+      a.href = `/language/${lang.id}`;
+      a.textContent = lang.name;
+      a.classList.add('language-link', 'shine');
+      li.style.animationDelay = `${0.1 * (index + 1)}s`;
+      li.appendChild(a);
+      ul.appendChild(li);
+    });
+
+    // Mobile touch feedback for language links and profile button
+    document.addEventListener('touchstart', e => {
+      const link = e.target.closest('a.language-link') || e.target.closest('a.profile-button');
+      if (link) {
+        link.style.transform = 'scale(0.95)';
+        link.style.boxShadow = '0 5px 12px rgba(0, 128, 0, 0.4)';
+      }
+    });
+
+    document.addEventListener('touchend', e => {
+      const link = e.target.closest('a.language-link') || e.target.closest('a.profile-button');
+      if (link) {
+        link.style.transform = 'scale(1)';
+        link.style.boxShadow = '0 3px 8px rgba(0, 0, 0, 0.1)';
+      }
+    });
+
+    // Prevent pinch zoom and double-tap zoom
+    document.addEventListener('touchmove', e => {
+      if (e.scale !== 1) e.preventDefault();
+    }, { passive: false });
+  </script>
+</body>
+</html>

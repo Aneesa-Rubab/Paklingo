@@ -1,0 +1,7 @@
+<h2>Progress - {{ language.name }}</h2>
+
+<ul>
+  <li>Beginner: {{ progress.beginner_completed|yesno:"✅ Completed,❌ Not Yet" }}</li>
+  <li>Intermediate: {{ progress.intermediate_completed|yesno:"✅ Completed,❌ Not Yet" }}</li>
+  <li>Advanced: {{ progress.advanced_completed|yesno:"✅ Completed,❌ Not Yet" }}</li>
+</ul>

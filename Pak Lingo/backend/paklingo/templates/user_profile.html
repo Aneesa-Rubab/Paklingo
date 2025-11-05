@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>{{ user.username }} - Profile | Paklingo</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #f4f6f8;
+      margin: 0;
+      padding: 20px;
+      color: #333;
+    }
+
+    .container {
+      max-width: 700px;
+      margin: auto;
+      background-color: #fff;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+    }
+
+    .profile-header {
+      margin-bottom: 30px;
+    }
+
+    .profile-header h2 {
+      margin: 0;
+      font-size: 24px;
+      color: #2c3e50;
+    }
+
+    .profile-header p {
+      margin: 4px 0 0;
+      font-size: 14px;
+      color: #666;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+      margin-bottom: 30px;
+    }
+
+    .info-grid div {
+      background: #fafafa;
+      padding: 12px 16px;
+      border-left: 4px solid #4CAF50;
+      border-radius: 6px;
+    }
+
+    .info-grid div strong {
+      display: block;
+      font-size: 14px;
+      color: #555;
+    }
+
+    .info-grid div span {
+      font-size: 16px;
+      color: #000;
+    }
+
+    .progress-section h3 {
+      margin-bottom: 15px;
+      color: #2c3e50;
+    }
+
+    .progress-item {
+      margin-bottom: 15px;
+    }
+
+    .progress-label {
+      font-size: 16px;
+      margin-bottom: 5px;
+    }
+
+    .progress-bar {
+      height: 14px;
+      background-color: #eee;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: 8px;
+    }
+
+    .fill-lessons { background-color: #4CAF50; }
+    .fill-quizzes { background-color: #ff9800; }
+    .fill-exercises { background-color: #03a9f4; }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div class="profile-header">
+      <h2>{{ user.get_full_name|default:user.username }}</h2>
+      <p>{{ user.profession|default:"Student" }} | Joined {{ user.date_joined|date:"M Y" }}</p>
+    </div>
+
+    <div class="info-grid">
+      <div>
+        <strong>Username</strong>
+        <span>{{ user.username }}</span>
+      </div>
+      <div>
+        <strong>Email</strong>
+        <span>{{ user.email }}</span>
+      </div>
+      <div>
+        <strong>Profession</strong>
+        <span>{{ user.profession|default:"N/A" }}</span>
+      </div>
+      <div>
+        <strong>Date of Birth</strong>
+        <span>{{ user.date_of_birth|date:"Y-m-d"|default:"N/A" }}</span>
+      </div>
+      <div>
+        <strong>Gender</strong>
+        <span>{{ user.get_gender_display|default:"N/A" }}</span>
+      </div>
+    </div>
+
+    <div class="progress-section">
+      <h3>Learning Progress</h3>
+
+      <div class="progress-item">
+        <div class="progress-label">📘 Lessons Covered – 
+          <strong>
+            {% with total=lesson_progress.count %}
+              {% if total > 0 %}
+                {% widthratio total 1 100 as percent_lessons %}
+                {{ percent_lessons }}%
+              {% else %}
+                0%
+              {% endif %}
+            {% endwith %}
+          </strong>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill fill-lessons" style="width: {% widthratio lesson_progress.count 1 100 %}%"></div>
+        </div>
+      </div>
+
+      <div class="progress-item">
+        <div class="progress-label">📝 Quizzes Completed –
+          <strong>
+            {% with total=quiz_progress.count %}
+              {% if total > 0 %}
+                {% widthratio total 1 100 as percent_quizzes %}
+                {{ percent_quizzes }}%
+              {% else %}
+                0%
+              {% endif %}
+            {% endwith %}
+          </strong>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill fill-quizzes" style="width: {% widthratio quiz_progress.count 1 100 %}%"></div>
+        </div>
+      </div>
+
+      <div class="progress-item">
+        <div class="progress-label">🏋️ Exercises Solved –
+          <strong>
+            {% with exercise_count=exercise_progress|default:0 %}
+              {% widthratio exercise_count 1 100 as percent_exercises %}
+              {{ percent_exercises }}%
+            {% endwith %}
+          </strong>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill fill-exercises" style="width: {% widthratio exercise_progress 1 100 %}%"></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</body>
+</html>

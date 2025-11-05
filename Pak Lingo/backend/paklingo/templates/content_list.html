@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>{{ content_type|title }} - {{ level|title }} - {{ language.name }}</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background: linear-gradient(135deg, #ffffff, #e6f5e6);
+      color: #1a3c1a;
+      min-height: 100vh;
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 15px;
+      touch-action: manipulation;
+      position: relative;
+    }
+
+    .nav-buttons {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      display: flex;
+      gap: 10px;
+      z-index: 1000;
+    }
+
+    .back-button, .login-button {
+      padding: 10px 20px;
+      font-size: 1rem;
+      background: linear-gradient(45deg, #28a745, #218838);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .login-button {
+      background: linear-gradient(45deg, #17a2b8, #138496);
+    }
+
+    .back-button::before, .login-button::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+      transition: 0.4s;
+    }
+
+    .back-button:hover, .login-button:hover {
+      transform: scale(1.05);
+      box-shadow: 0 5px 12px rgba(0, 128, 0, 0.4);
+    }
+
+    .login-button:hover {
+      box-shadow: 0 5px 12px rgba(0, 123, 255, 0.4);
+    }
+
+    .back-button:active::before, .login-button:active::before {
+      left: 100%;
+    }
+
+    h1, h2 {
+      font-size: 1.8rem;
+      text-align: center;
+      margin: 15px 0;
+      color: #008000;
+      text-shadow: 0 0 8px rgba(0, 128, 0, 0.3);
+      animation: fadeIn 1s ease-in-out;
+      width: 100%;
+      max-width: 380px;
+    }
+
+    h2 {
+      font-size: 1.5rem;
+    }
+
+    .card {
+      background: rgba(0, 128, 0, 0.05);
+      border-radius: 12px;
+      padding: 20px;
+      margin: 15px 0;
+      width: 100%;
+      max-width: 380px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      animation: slideUp 1s ease-in-out;
+      border: 1px solid rgba(0, 128, 0, 0.2);
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .card:hover {
+      transform: scale(1.02);
+      box-shadow: 0 5px 12px rgba(0, 128, 0, 0.4);
+    }
+
+    .card h3 {
+      font-size: 1.3rem;
+      color: #008000;
+      margin: 0 0 10px;
+    }
+
+    .card p {
+      font-size: 0.9rem;
+      line-height: 1.5;
+      color: #4a4a4a;
+      margin: 8px 0;
+    }
+
+    .card strong {
+      color: #008000;
+    }
+
+    .audio-box {
+      margin: 10px 0;
+    }
+
+    audio {
+      width: 100%;
+      max-width: 200px;
+      margin-top: 5px;
+      border-radius: 8px;
+    }
+
+    .card ul {
+      list-style: none;
+      padding: 0;
+      margin: 10px 0;
+    }
+
+    .card ul li {
+      font-size: 0.9rem;
+      color: #4a4a4a;
+      margin: 8px 0;
+      padding-left: 15px;
+      position: relative;
+    }
+
+    .card ul li::before {
+      content: '•';
+      position: absolute;
+      left: 0;
+      color: #008000;
+      font-size: 1.2rem;
+    }
+
+    .exercise-form {
+      margin-top: 15px;
+    }
+
+    .exercise-form label {
+      display: flex;
+      align-items: center;
+      font-size: 0.9rem;
+      color: #4a4a4a;
+      margin: 8px 0;
+      cursor: pointer;
+    }
+
+    .exercise-form input[type="radio"] {
+      margin-right: 10px;
+      accent-color: #008000;
+    }
+
+    .exercise-form input[type="text"] {
+      width: 100%;
+      max-width: 300px;
+      padding: 8px;
+      font-size: 0.9rem;
+      border: 1px solid rgba(0, 128, 0, 0.3);
+      border-radius: 8px;
+      margin: 10px 0;
+      color: #4a4a4a;
+      background: rgba(255, 255, 255, 0.9);
+      transition: border-color 0.2s ease;
+    }
+
+    .exercise-form input[type="text"]:focus {
+      border-color: #008000;
+      outline: none;
+      box-shadow: 0 0 5px rgba(0, 128, 0, 0.3);
+    }
+
+    .submit-button, .hint-button {
+      padding: 10px 20px;
+      font-size: 1rem;
+      background: linear-gradient(45deg, #28a745, #218838);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      margin-top: 10px;
+      margin-right: 10px;
+    }
+
+    .hint-button {
+      background: linear-gradient(45deg, #17a2b8, #138496);
+    }
+
+    .submit-button::before, .hint-button::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+      transition: 0.4s;
+    }
+
+    .submit-button:hover, .hint-button:hover {
+      transform: scale(1.05);
+      box-shadow: 0 5px 12px rgba(0, 128, 0, 0.4);
+    }
+
+    .hint-button:hover {
+      box-shadow: 0 5px 12px rgba(0, 123, 255, 0.4);
+    }
+
+    .submit-button:active::before, .hint-button:active::before {
+      left: 100%;
+    }
+
+    .feedback, .hints {
+      margin-top: 10px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      text-align: center;
+    }
+
+    .feedback.correct {
+      color: #28a745;
+    }
+
+    .feedback.incorrect {
+      color: #dc3545;
+    }
+
+    .hints {
+      color: #17a2b8;
+    }
+
+    .score {
+      margin-top: 5px;
+      font-size: 0.9rem;
+      color: #4a4a4a;
+      text-align: center;
+    }
+
+    .pagination {
+      text-align: center;
+      margin: 20px 0;
+      animation: fadeIn 1s ease-in-out;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .pagination a {
+      display: inline-block;
+      padding: 10px 15px;
+      background: linear-gradient(45deg, #f0fff0, #e6f5e6);
+      border-radius: 8px;
+      text-decoration: none;
+      color: #1a3c1a;
+      font-size: 1rem;
+      font-weight: 500;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
+      border: 1px solid rgba(0, 128, 0, 0.2);
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .pagination a.current {
+      background: linear-gradient(45deg, #28a745, #218838);
+      color: white;
+      box-shadow: 0 4px 10px rgba(0, 128, 0, 0.3);
+      cursor: default;
+    }
+
+    .pagination a::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(0, 128, 0, 0.3), transparent);
+      transition: 0.4s;
+    }
+
+    .pagination a:not(.current):active::before {
+      left: 100%;
+    }
+
+    .pagination a:not(.current):active {
+      transform: scale(0.95);
+      box-shadow: 0 5px 12px rgba(0, 128, 0, 0.4);
+      color: #008000;
+    }
+
+    .pagination span {
+      font-size: 1rem;
+      color: #4a4a4a;
+      margin: 0 10px;
+      align-self: center;
+    }
+
+    .shine {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .shine::after {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(0, 128, 0, 0.2) 10%, transparent 20%);
+      transform: rotate(45deg);
+      animation: shine 2.5s infinite;
+    }
+
+    .pagination a.current .shine::after {
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.2) 10%, transparent 20%);
+    }
+
+    @keyframes shine {
+      0% { transform: translateX(-100%) rotate(45deg); }
+      50% { transform: translateX(100%) rotate(45deg); }
+      100% { transform: translateX(-100%) rotate(45deg); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(30px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    @media (max-width: 400px) {
+      h1, h2 { font-size: 1.6rem; }
+      .card h3 { font-size: 1.2rem; }
+      .card p, .card ul li { font-size: 0.85rem; }
+      .pagination a { font-size: 0.9rem; padding: 8px 12px; }
+      .pagination span { font-size: 0.9rem; }
+      audio { max-width: 150px; }
+      .pagination { gap: 6px; }
+      .submit-button, .hint-button, .back-button, .login-button { font-size: 0.9rem; padding: 8px 15px; }
+      .feedback, .score, .hints { font-size: 0.85rem; }
+      .nav-buttons { top: 10px; right: 10px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="nav-buttons">
+    <button class="back-button shine" onclick="history.back()">Back</button>
+    <a href="{% url 'login' %}" class="login-button shine">Login</a>
+  </div>
+  <h1>Paklingo - Learn Languages</h1>
+  <h2>{{ content_type|title }} - {{ level|title }} - {{ language.name }}</h2>
+
+  {% for item in page_obj %}
+    <div class="card shine">
+      {% if content_type == 'lessons' %}
+        {% if level == 'beginner' %}
+          {% if item.word %}
+            <h3>{{ item.word }}</h3>
+            {% if item.tts_url %}
+              <div class="audio-box">
+                <strong>🔊 Listen:</strong>
+                <audio controls>
+                  <source src="{{ item.tts_url }}" type="audio/mpeg">
+                  Your browser does not support the audio element.
+                </audio>
+              </div>
+            {% endif %}
+            <p><strong>Translation:</strong> {{ item.word_translation }}</p>
+          {% endif %}
+          {% if item.sentence %}
+            <p><strong>Sentence:</strong> {{ item.sentence }}</p>
+            <p><strong>Translation:</strong> {{ item.sentence_translation }}</p>
+            {% if item.tts_url and not item.word %}
+              <div class="audio-box">
+                <strong>🔊 Listen:</strong>
+                <audio controls>
+                  <source src="{{ item.tts_url }}" type="audio/mpeg">
+                  Your browser does not support the audio element.
+                </audio>
+              </div>
+            {% endif %}
+          {% endif %}
+          <p><strong>Pronunciation:</strong> {{ item.pronunciation }}</p>
+          <p><strong>Part of Speech:</strong> {{ item.part_of_speech }}</p>
+          <p><strong>Usage Examples:</strong> {{ item.usage_examples }}</p>
+        {% elif level == 'intermediate' %}
+          {% if item.word %}
+            <h3>{{ item.word }}</h3>
+            <p><strong>Translation:</strong> {{ item.word_translation }}</p>
+            {% if item.tts_url %}
+              <div class="audio-box">
+                <strong>🔊 Listen:</strong>
+                <audio controls>
+                  <source src="{{ item.tts_url }}" type="audio/mpeg">
+                  Your browser does not support the audio element.
+                </audio>
+              </div>
+            {% endif %}
+          {% endif %}
+          {% if item.sentence %}
+            <p><strong>Sentence:</strong> {{ item.sentence }}</p>
+            <p><strong>Translation:</strong> {{ item.sentence_translation }}</p>
+            {% if item.tts_url and not item.word %}
+              <div class="audio-box">
+                <strong>🔊 Listen:</strong>
+                <audio controls>
+                  <source src="{{ item.tts_url }}" type="audio/mpeg">
+                  Your browser does not support the audio element.
+                </audio>
+              </div>
+            {% endif %}
+          {% endif %}
+          {% if item.paragraph %}
+            <p><strong>Paragraph:</strong> {{ item.paragraph }}</p>
+            <p><strong>Translation:</strong> {{ item.paragraph_translation }}</p>
+            {% if item.tts_url and not item.word and not item.sentence %}
+              <div class="audio-box">
+                <strong>🔊 Listen:</strong>
+                <audio controls>
+                  <source src="{{ item.tts_url }}" type="audio/mpeg">
+                  Your browser does not support the audio element.
+                </audio>
+              </div>
+            {% endif %}
+          {% endif %}
+        {% elif level == 'advanced' %}
+          {% if item.word %}
+            <h3>Word</h3>
+            <p>{{ item.word }}</p>
+            <p><strong>Translation:</strong> {{ item.word_translation }}</p>
+            {% if item.tts_url %}
+              <div class="audio-box">
+                <strong>🔊 Listen:</strong>
+                <audio controls>
+                  <source src="{{ item.tts_url }}" type="audio/mpeg">
+                  Your browser does not support the audio element.
+                </audio>
+              </div>
+            {% endif %}
+          {% elif item.sentence %}
+            <h3>Sentence</h3>
+            <p>{{ item.sentence }}</p>
+            <p><strong>Translation:</strong> {{ item.sentence_translation }}</p>
+            {% if item.tts_url %}
+              <div class="audio-box">
+                <strong>🔊 Listen:</strong>
+                <audio controls>
+                  <source src="{{ item.tts_url }}" type="audio/mpeg">
+                  Your browser does not support the audio element.
+                </audio>
+              </div>
+            {% endif %}
+          {% elif item.paragraph %}
+            <h3>Paragraph</h3>
+            <p>{{ item.paragraph }}</p>
+            <p><strong>Translation:</strong> {{ item.paragraph_translation }}</p>
+            {% if item.tts_url %}
+              <div class="audio-box">
+                <strong>🔊 Listen:</strong>
+                <audio controls>
+                  <source src="{{ item.tts_url }}" type="audio/mpeg">
+                  Your browser does not support the audio element.
+                </audio>
+              </div>
+            {% endif %}
+          {% endif %}
+        {% endif %}
+      {% elif content_type == 'exercises' %}
+        <h3>Exercise Question</h3>
+        {% if level == 'beginner' %}
+          <p><strong>Question:</strong> {{ item.question }}</p>
+          <form class="exercise-form" data-id="{{ item.id }}" data-level="{{ level }}" data-content-type="exercises">
+            <p><strong>Options:</strong></p>
+            <ul>
+              {% for opt in item.options %}
+                <li>
+                  <label>
+                    <input type="radio" name="answer-{{ item.id }}" value="{{ opt }}" required>
+                    {{ opt }}
+                  </label>
+                </li>
+              {% endfor %}
+            </ul>
+            <button type="submit" class="submit-button shine">Submit</button>
+          </form>
+        {% elif level == 'intermediate' %}
+          <p><strong>Sentence:</strong> {{ item.sentence }}</p>
+          <p><strong>Question:</strong> {{ item.question }}</p>
+          <form class="exercise-form" data-id="{{ item.id }}" data-level="{{ level }}" data-content-type="exercises">
+            <p><strong>Options:</strong></p>
+            <ul>
+              {% for opt in item.options %}
+                <li>
+                  <label>
+                    <input type="radio" name="answer-{{ item.id }}" value="{{ opt }}" required>
+                    {{ opt }}
+                  </label>
+                </li>
+              {% endfor %}
+            </ul>
+            <button type="submit" class="submit-button shine">Submit</button>
+          </form>
+        {% elif level == 'advanced' %}
+          <p><strong>Paragraph:</strong> {{ item.paragraph }}</p>
+          <p><strong>Question:</strong> {{ item.question }}</p>
+          <form class="exercise-form" data-id="{{ item.id }}" data-level="{{ level }}" data-content-type="exercises">
+            <p><strong>Options:</strong></p>
+            <ul>
+              {% for opt in item.options %}
+                <li>
+                  <label>
+                    <input type="radio" name="answer-{{ item.id }}" value="{{ opt }}" required>
+                    {{ opt }}
+                  </label>
+                </li>
+              {% endfor %}
+            </ul>
+            <button type="submit" class="submit-button shine">Submit</button>
+            <button type="button" class="hint-button shine">Show Hints</button>
+          </form>
+          <div class="hints"></div>
+        {% endif %}
+        <div class="feedback"></div>
+        <div class="score"></div>
+      {% elif content_type == 'quizzes' %}
+        <h3>Quiz Question</h3>
+        {% if level == 'advanced' %}
+          {% if item.word %}
+            <p><strong>Word:</strong> {{ item.word }}</p>
+            <p><strong>Translation:</strong> {{ item.word_translation }}</p>
+            {% if item.tts_url %}
+              <div class="audio-box">
+                <strong>🔊 Listen:</strong>
+                <audio controls>
+                  <source src="{{ item.tts_url }}" type="audio/mpeg">
+                  Your browser does not support the audio element.
+                </audio>
+              </div>
+            {% endif %}
+          {% elif item.sentence %}
+            <p><strong>Sentence:</strong> {{ item.sentence }}</p>
+            <p><strong>Translation:</strong> {{ item.sentence_translation }}</p>
+            {% if item.tts_url %}
+              <div class="audio-box">
+                <strong>🔊 Listen:</strong>
+                <audio controls>
+                  <source src="{{ item.tts_url }}" type="audio/mpeg">
+                  Your browser does not support the audio element.
+                </audio>
+              </div>
+            {% endif %}
+          {% elif item.paragraph %}
+            <p><strong>Paragraph:</strong> {{ item.paragraph }}</p>
+            <p><strong>Translation:</strong> {{ item.paragraph_translation }}</p>
+            {% if item.tts_url %}
+              <div class="audio-box">
+                <strong>🔊 Listen:</strong>
+                <audio controls>
+                  <source src="{{ item.tts_url }}" type="audio/mpeg">
+                  Your browser does not support the audio element.
+                </audio>
+              </div>
+            {% endif %}
+          {% endif %}
+          <form class="exercise-form" data-id="{{ item.id }}" data-level="{{ level }}" data-content-type="quizzes">
+            <div class="blank-inputs" data-id="{{ item.id }}"></div>
+            <button type="submit" class="submit-button shine">Submit</button>
+            <button type="button" class="hint-button shine">Show Hints</button>
+          </form>
+          <div class="hints"></div>
+          <div class="feedback"></div>
+          <div class="score"></div>
+        {% else %}
+          <p><strong>Question:</strong> {{ item.question }}</p>
+          <form class="exercise-form" data-id="{{ item.id }}" data-level="{{ level }}" data-content-type="quizzes">
+            <p><strong>Options:</strong></p>
+            <ul>
+              {% if level == 'beginner' %}
+                <li>
+                  <label>
+                    <input type="radio" name="answer-{{ item.id }}" value="True" required>
+                    True
+                  </label>
+                </li>
+                <li>
+                  <label>
+                    <input type="radio" name="answer-{{ item.id }}" value="False" required>
+                    False
+                  </label>
+                </li>
+              {% else %}
+                {% for opt in item.options %}
+                  <li>
+                    <label>
+                      <input type="radio" name="answer-{{ item.id }}" value="{{ opt }}" required>
+                      {{ opt }}
+                    </label>
+                  </li>
+                {% endfor %}
+              {% endif %}
+            </ul>
+            <button type="submit" class="submit-button shine">Submit</button>
+          </form>
+          <div class="feedback"></div>
+          <div class="score"></div>
+        {% endif %}
+      {% endif %}
+    </div>
+  {% empty %}
+    <div class="card">
+      <p>No {{ content_type }} found for this level.</p>
+    </div>
+  {% endfor %}
+
+  <div class="pagination">
+    {% if page_obj.has_previous %}
+      <a href="?page={{ page_obj.previous_page_number }}" class="shine" aria-label="Previous page">←</a>
+    {% endif %}
+    <a href="?page={{ page_obj.number }}" class="current shine" aria-label="Current page {{ page_obj.number }}">{{ page_obj.number }}</a>
+    {% if page_obj.has_next %}
+      <a href="?page={{ page_obj.next_page_number }}" class="shine" aria-label="Next page">→</a>
+    {% endif %}
+  </div>
+
+  <script>
+    // Dynamically generate text inputs for advanced quizzes
+    document.querySelectorAll('.exercise-form[data-level="advanced"][data-content-type="quizzes"]').forEach(form => {
+      const itemId = form.dataset.id;
+      const blankInputsDiv = form.querySelector('.blank-inputs[data-id="' + itemId + '"]');
+      fetch(`/submit_quiz_answer/?item_id=${itemId}&level=advanced&content_type=quizzes&get_blanks=true`, {
+        method: 'GET',
+        headers: {
+          'X-CSRFToken': '{{ csrf_token }}'
+        }
+      })
+        .then(response => {
+          console.log(`GET /submit_quiz_answer/ response status: ${response.status}`);
+          if (!response.ok) {
+            throw new Error(`HTTP error! Status: ${response.status}`);
+          }
+          return response.json();
+        })
+        .then(data => {
+          console.log('GET /submit_quiz_answer/ response:', data);
+          if (data.error) {
+            console.error('Error from endpoint:', data.error);
+            blankInputsDiv.innerHTML = `<p>Error: ${data.error}</p>`;
+            return;
+          }
+          const correctAnswers = data.correct_answers || [];
+          if (!correctAnswers.length) {
+            console.error('No correct_answers received for AdvancedQuiz ID:', itemId);
+            blankInputsDiv.innerHTML = `<p>No blanks available for this quiz.</p>`;
+            return;
+          }
+          correctAnswers.forEach((_, index) => {
+            const p = document.createElement('p');
+            p.innerHTML = `<strong>Blank ${index + 1}:</strong>`;
+            const input = document.createElement('input');
+            input.type = 'text';
+            input.name = `answer-${itemId}-${index}`;
+            input.placeholder = `Type answer for blank ${index + 1}`;
+            input.required = true;
+            input.style.width = '100%';
+            input.style.maxWidth = '300px';
+            input.style.padding = '8px';
+            input.style.fontSize = '0.9rem';
+            input.style.border = '1px solid rgba(0, 128, 0, 0.3)';
+            input.style.borderRadius = '8px';
+            input.style.margin = '10px 0';
+            input.style.color = '#4a4a4a';
+            input.style.background = 'rgba(255, 255, 255, 0.9)';
+            input.style.transition = 'border-color 0.2s ease';
+            blankInputsDiv.appendChild(p);
+            blankInputsDiv.appendChild(input);
+          });
+        })
+        .catch(error => {
+          console.error('Fetch error for AdvancedQuiz blanks:', error);
+          blankInputsDiv.innerHTML = `<p>Error loading blanks: ${error.message}</p>`;
+        });
+
+      // Handle hint button click
+      const hintButton = form.querySelector('.hint-button');
+      const hintsDiv = form.nextElementSibling;
+      hintButton.addEventListener('click', () => {
+        fetch(`/submit_quiz_answer/?item_id=${itemId}&level=advanced&content_type=quizzes&get_hints=true`, {
+          method: 'GET',
+          headers: {
+            'X-CSRFToken': '{{ csrf_token }}'
+          }
+        })
+          .then(response => {
+            console.log(`GET /submit_quiz_answer/ hints response status: ${response.status}`);
+            if (!response.ok) {
+              throw new Error(`HTTP error! Status: ${response.status}`);
+            }
+            return response.json();
+          })
+          .then(data => {
+            console.log('GET /submit_quiz_answer/ hints response:', data);
+            if (data.error) {
+              console.error('Error from endpoint:', data.error);
+              hintsDiv.textContent = `Error: ${data.error}`;
+              hintsDiv.className = 'hints';
+            } else {
+              const hints = data.hints || [];
+              if (!hints.length) {
+                hintsDiv.textContent = 'No hints available for this quiz.';
+                hintsDiv.className = 'hints';
+              } else {
+                hintsDiv.innerHTML = hints.map((hint, index) => `<p><strong>Hint ${index + 1}:</strong> ${hint}</p>`).join('');
+                hintsDiv.className = 'hints';
+              }
+            }
+          })
+          .catch(error => {
+            console.error('Fetch error for AdvancedQuiz hints:', error);
+            hintsDiv.textContent = `Error loading hints: ${error.message}`;
+            hintsDiv.className = 'hints';
+          });
+      });
+    });
+
+    // Mobile touch feedback for cards, pagination, and nav buttons
+    document.querySelectorAll('.card, .pagination a, .back-button, .login-button').forEach(element => {
+      element.addEventListener('touchstart', () => {
+        if (!element.classList.contains('current')) {
+          element.style.transform = 'scale(0.95)';
+          element.style.boxShadow = element.classList.contains('login-button') ? '0 5px 12px rgba(0, 123, 255, 0.4)' : '0 5px 12px rgba(0, 128, 0, 0.4)';
+        }
+      });
+      element.addEventListener('touchend', () => {
+        if (!element.classList.contains('current')) {
+          element.style.transform = 'scale(1)';
+          element.style.boxShadow = '0 3px 8px rgba(0, 0, 0, 0.1)';
+        }
+      });
+    });
+
+    // Touch feedback for buttons
+    document.querySelectorAll('.submit-button, .hint-button').forEach(button => {
+      button.addEventListener('touchstart', () => {
+        button.style.transform = 'scale(0.95)';
+        button.style.boxShadow = button.classList.contains('hint-button') ? '0 5px 12px rgba(0, 123, 255, 0.4)' : '0 5px 12px rgba(0, 128, 0, 0.4)';
+      });
+      button.addEventListener('touchend', () => {
+        button.style.transform = 'scale(1)';
+        button.style.boxShadow = '0 3px 8px rgba(0, 0, 0, 0.1)';
+      });
+    });
+
+    // Prevent pinch zoom and double-tap zoom
+    document.addEventListener('touchmove', e => {
+      if (e.scale !== 1) e.preventDefault();
+    }, { passive: false });
+
+    // Form submission with backend validation
+    let totalScore = 0; // Track cumulative score
+    document.querySelectorAll('.exercise-form').forEach(form => {
+      form.addEventListener('submit', e => {
+        e.preventDefault();
+        const itemId = form.dataset.id;
+        const level = form.dataset.level;
+        const contentType = form.dataset.contentType;
+        const feedbackDiv = form.nextElementSibling.classList.contains('hints') ? form.nextElementSibling.nextElementSibling : form.nextElementSibling;
+        const scoreDiv = feedbackDiv.nextElementSibling;
+
+        let userAnswer;
+        if (level === 'advanced' && contentType === 'quizzes') {
+          const inputs = form.querySelectorAll(`input[name^="answer-${itemId}"]`);
+          if (inputs.length === 0) {
+            feedbackDiv.textContent = 'Please enter all answers.';
+            feedbackDiv.className = 'feedback incorrect';
+            scoreDiv.textContent = '';
+            console.error(`No inputs found for AdvancedQuiz ID: ${itemId}`);
+            return;
+          }
+          userAnswer = JSON.stringify(Array.from(inputs).map(input => input.value.trim()));
+        } else {
+          const selectedOption = form.querySelector(`input[name="answer-${itemId}"]:checked`);
+          if (!selectedOption) {
+            feedbackDiv.textContent = 'Please select an option.';
+            feedbackDiv.className = 'feedback incorrect';
+            scoreDiv.textContent = '';
+            console.error(`No option selected for ${contentType} ID: ${itemId}`);
+            return;
+          }
+          userAnswer = selectedOption.value;
+        }
+
+        console.log(`Submitting ${contentType} ID: ${itemId}, Level: ${level}, Answer: ${userAnswer}`); // Debug log
+
+        const formData = new FormData();
+        formData.append('item_id', itemId);
+        formData.append('level', level);
+        formData.append('content_type', contentType);
+        formData.append('answer', userAnswer);
+
+        fetch('/submit_quiz_answer/', {
+          method: 'POST',
+          body: formData,
+          headers: {
+            'X-CSRFToken': '{{ csrf_token }}'
+          }
+        })
+          .then(response => {
+            console.log(`POST /submit_quiz_answer/ response status: ${response.status}`);
+            if (!response.ok) {
+              throw new Error(`HTTP error! Status: ${response.status}`);
+            }
+            return response.json();
+          })
+          .then(data => {
+            console.log(`POST /submit_quiz_answer/ response:`, data);
+            if (data.error) {
+              feedbackDiv.textContent = data.error;
+              feedbackDiv.className = 'feedback incorrect';
+              scoreDiv.textContent = '';
+              console.error('Error from endpoint:', data.error);
+            } else if (data.is_correct === null) {
+              feedbackDiv.textContent = data.feedback;
+              feedbackDiv.className = 'feedback';
+              scoreDiv.textContent = `Score: ${data.score}`;
+            } else {
+              feedbackDiv.textContent = data.feedback;
+              if (!data.is_correct && data.correct_answer) {
+                if (Array.isArray(data.correct_answer)) {
+                  feedbackDiv.textContent += ` Correct: ${data.correct_answer.join(', ')}`;
+                } else {
+                  feedbackDiv.textContent += ` Correct: ${data.correct_answer}`;
+                }
+              }
+              feedbackDiv.className = `feedback ${data.is_correct ? 'correct' : 'incorrect'}`;
+              if (data.is_correct) {
+                totalScore += data.score;
+              }
+              scoreDiv.textContent = `Score: ${totalScore}`;
+            }
+          })
+          .catch(error => {
+            console.error(`Fetch error for ${contentType} submission:`, error);
+            feedbackDiv.textContent = `Error submitting answer: ${error.message}`;
+            feedbackDiv.className = 'feedback incorrect';
+            scoreDiv.textContent = '';
+          });
+      });
+    });
+  </script>
+</body>
+</html>

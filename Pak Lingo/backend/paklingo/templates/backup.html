@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Paklingo - Select Content Type</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background: linear-gradient(135deg, #ffffff, #e6f5e6);
+      color: #1a3c1a;
+      min-height: 100vh;
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 15px;
+      touch-action: manipulation;
+    }
+
+    h2 {
+      font-size: 1.8rem;
+      text-align: center;
+      margin: 15px 0;
+      color: #008000;
+      text-shadow: 0 0 8px rgba(0, 128, 0, 0.3);
+      animation: fadeIn 1s ease-in-out;
+    }
+
+    p {
+      font-size: 1rem;
+      color: #4a4a4a;
+      margin: 10px 0;
+      animation: fadeIn 1s ease-in-out;
+    }
+
+    ul {
+      list-style: none;
+      width: 100%;
+      max-width: 380px;
+      padding: 0;
+    }
+
+    li {
+      margin: 8px 0;
+      transform: translateY(15px);
+      opacity: 0;
+      animation: slideIn 0.5s ease-in-out forwards;
+    }
+
+    li:nth-child(1) { animation-delay: 0.1s; }
+    li:nth-child(2) { animation-delay: 0.2s; }
+    li:nth-child(3) { animation-delay: 0.3s; }
+
+    a {
+      display: block;
+      padding: 12px 15px;
+      background: linear-gradient(45deg, #f0fff0, #e6f5e6);
+      border-radius: 8px;
+      text-decoration: none;
+      color: #1a3c1a;
+      font-size: 1.1rem;
+      font-weight: 500;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
+      border: 1px solid rgba(0, 128, 0, 0.2);
+    }
+
+    a::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(0, 128, 0, 0.3), transparent);
+      transition: 0.4s;
+    }
+
+    a:active::before {
+      left: 100%;
+    }
+
+    a:active {
+      transform: scale(0.95);
+      box-shadow: 0 5px 12px rgba(0, 128, 0, 0.4);
+      color: #008000;
+    }
+
+    .shine {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .shine::after {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(0, 128, 0, 0.2) 10%, transparent 20%);
+      transform: rotate(45deg);
+      animation: shine 2.5s infinite;
+    }
+
+    @keyframes shine {
+      0% { transform: translateX(-100%) rotate(45deg); }
+      50% { transform: translateX(100%) rotate(45deg); }
+      100% { transform: translateX(-100%) rotate(45deg); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes slideIn {
+      from { transform: translateY(15px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    @media (max-width: 400px) {
+      h2 { font-size: 1.6rem; }
+      p { font-size: 0.9rem; }
+      a { font-size: 1rem; padding: 10px 12px; }
+    }
+  </style>
+</head>
+<body>
+  <h2>Urdu</h2>
+  <p>Choose Content Type:</p>
+  <ul>
+    <li><a href="#" class="shine">Lessons</a></li>
+    <li><a href="#" class whose="shine">Exercises</a></li>
+    <li><a href="#" class="shine">Quizzes</a></li>
+  </ul>
+  <script>
+
+    const language = { id: 1, name: 'Urdu' };
+    const contentTypes = [
+      { type: 'lessons', name: 'Lessons' },
+      { type: 'exercises', name: 'Exercises' },
+      { type: 'quizzes', name: 'Quizzes' }
+    ];
+
+    document.querySelector('h2').textContent = language.name;
+    const ul = document.querySelector('ul');
+    ul.innerHTML = '';
+    contentTypes.forEach(content => {
+      const li = document.createElement('li');
+      const a = document.createElement('a');
+      a.href = `/language/${language.id}/${content.type}`;
+      a.textContent = content.name;
+      a.classList.add('shine');
+      li.appendChild(a);
+      ul.appendChild(li);
+    });
+
+    // Mobile touch feedback
+    document.querySelectorAll('a').forEach(link => {
+      link.addEventListener('touchstart', () => {
+        link.style.transform = 'scale(0.95)';
+        link.style.boxShadow = '0 5px 12px rgba(0, 128, 0, 0.4)';
+      });
+      link.addEventListener('touchend', () => {
+        link.style.transform = 'scale(1)';
+        link.style.boxShadow = '0 3px 8px rgba(0, 0, 0, 0.1)';
+      });
+    });
+
+    // Prevent pinch zoom and double-tap zoom
+    document.addEventListener('touchmove', e => {
+      if (e.scale !== 1) e.preventDefault();
+    }, { passive: false });
+  </script>
+</body>
+</html>
